@@ -1,0 +1,6 @@
+{
+  "name": "emerald",
+  "description": "Emerald, la mémoire de Claude",
+  "owner": { "name": "Emerald" },
+  "plugins": [{ "name": "emerald", "source": "./", "description": "Une mémoire permanente pour Claude, rangée en univers" }]
+}

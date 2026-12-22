@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Emerald</title>
+<meta name="claude:search" content="Emerald, carte interactive de notes en forme d'univers. On zoome en continu d'un univers vers des groupes de galaxies, des galaxies, des constellations puis des étoiles, qui sont des notes modifiables. La caméra tourne et vole en 3D. Chaque niveau prend une forme simple, dessinée, ou celle d'un animal en étoiles : dragon, jaguar, loup, cerf, phénix, baleine. Interface en verre liquide sur fond noir. Aussi : vue en graphe façon Obsidian, second cerveau, mind map, mémoire pour Claude.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/galaxie/style.css">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icones/192.png"><link rel="apple-touch-icon" href="/icones/180.png"><meta name="theme-color" content="#000000">
+</head>
+<body>
+<p id="attente" role="status">Ton univers arrive…</p>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="ui" tabindex="0" aria-label="Carte de l'univers. Flèches ou ZQSD pour voler, plus et moins pour zoomer, Échap pour remonter d'un niveau."></canvas>
+
+<nav id="chemin" class="verre" aria-label="Où tu es"></nav>
+<div id="coin"><button id="mode" class="verre" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 12c0-2.500 4-4.500 9-4.500s9 2 9 4.500-4 4.500-9 4.500c-1.500 0-3-.2-4-.5m0 0 2.500-2M8 16l2 2.500"/></svg><span>Glisser tourne</span></button><a id="compte" class="verre" href="/compte">Compte</a><p id="aide">Glisse pour tourner, clic droit pour te déplacer, molette pour zoomer. Au clavier : ZQSD, A et E.</p></div>
+<p id="fail" class="verre" hidden>Ton navigateur ne peut pas afficher la 3D (WebGL 2). Essaie avec une version récente de Chrome, Edge, Firefox ou Safari.</p>
+
+<aside id="panneau" class="verre" aria-label="Détails"><button id="plier" aria-expanded="true" aria-label="Replier les détails"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><div id="contenu"></div></aside>
+
+<div id="bas">
+  <div id="bulle" class="verre" hidden></div>
+  <div id="dock" class="verre">
+    <button id="moins" aria-label="Remonter d'un niveau"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <div id="niveaux" role="group" aria-label="Niveau de zoom"></div>
+    <button id="plus" aria-label="Entrer dans le premier élément"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <i></i>
+    <button data-b="chercher" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span>Chercher</span></button>
+    <button data-b="claude" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 3c.8 5.500 3.500 8.200 9 9-5.500.8-8.200 3.500-9 9-.8-5.500-3.500-8.200-9-9 5.500-.8 8.200-3.500 9-9z"/></svg><span>Suivre Claude</span></button>
+    <button data-b="ambiance" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16c-4-3-4-13 0-16z"/></svg><span>Ambiance</span></button>
+  </div>
+</div>
+
+<div id="dessin" hidden>
+  <canvas id="feuille"></canvas>
+  <div class="verre" id="outils"><p>Dessine ta forme, en un ou plusieurs traits.</p>
+  <button id="d-annuler">Annuler</button><button id="d-effacer">Effacer</button><button id="d-ok" class="fort">Utiliser ce dessin</button></div>
+</div>
+<div id="toast" class="verre" role="status" hidden></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lentilles"></defs></svg>
+<script src="/commun/texte.js"></script>
+<script src="data.js"></script>
+<script src="shapes.js"></script>
+<script src="render.js"></script>
+<script src="enligne.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

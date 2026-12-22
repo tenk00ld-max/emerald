@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Installer Emerald</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/pages.css">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icones/192.png"><link rel="apple-touch-icon" href="/icones/180.png"><meta name="theme-color" content="#000000">
+</head>
+<body class="page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mot" viewBox="0 0 952 60"><g fill="none" stroke="currentColor" stroke-width="16">
+    <path d="M100 8H14Q8 8 8 14V20M8 30H84M100 52H14Q8 52 8 46V40"/>
+    <path d="M150 60V20Q150 8 162 8H246M204 16V60M258 20V60"/>
+    <path d="M408 8H322Q316 8 316 14V20M316 30H392M408 52H322Q316 52 316 46V40"/>
+    <path d="M458 60V28M450 8H530Q542 8 542 18V26Q542 36 530 36H476"/><path d="M500 44H524L552 60H524Z" fill="currentColor" stroke="none"/>
+    <path d="M600 60V26Q600 8 618 8H674Q692 8 692 26V60M624 40H668"/>
+    <path d="M744 0V40Q744 52 756 52H836"/>
+    <path d="M852 8H926Q944 8 944 26V34Q944 52 926 52H860V24"/>
+  </g></symbol>
+  <symbol id="gemme" viewBox="0 0 24 24"><path d="M8 2h8l6 6-3 3-4.500-4.500h-5L5 11 2 8zM22 11v5l-6 6H8l-6-6v-5l5 5 2.500 2.500h5L17 16z" fill="currentColor"/></symbol>
+</svg>
+<div class="halo" aria-hidden="true"></div><div id="lumiere" aria-hidden="true"></div>
+<div id="grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<header>
+  <a href="/" class="marque" aria-label="Emerald, accueil"><svg><use href="#mot"/></svg></a>
+  <nav aria-label="Pages"><a href="/">Accueil</a><a href="/galaxie/">Galaxie</a><a href="/installer" class="ici" aria-current="page">Installer</a><a href="/compte">Compte</a></nav>
+  <a class="rond" href="/galaxie/" aria-label="Ouvrir la galaxie" data-tip="Ouvrir la galaxie"><svg><use href="#gemme"/></svg></a>
+</header>
+<main>
+<section class="tete"><h1>Installe Emerald partout</h1><p>Un seul compte, le même univers sur tous tes appareils.</p></section>
+<section class="applis" id="applis" aria-label="Applications"></section>
+<section class="claude"><div><h2>Donne sa mémoire à Claude</h2><p>C’est ce qui permet à Claude de noter et de retrouver tout seul. À faire une fois sur ton PC, dans Claude Code.</p></div>
+<ol id="etapes"></ol></section></main>
+<script src="/effets.js"></script><script src="/installer.js"></script>
+</body>
+</html>

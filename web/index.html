@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emerald, la mémoire de Claude</title>
+<meta name="description" content="Emerald range ce que Claude apprend dans un univers d’étoiles. Tu le retrouves sur ton PC, ton téléphone et le web.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icones/192.png"><link rel="apple-touch-icon" href="/icones/180.png"><meta name="theme-color" content="#000000">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mot" viewBox="0 0 952 60"><g fill="none" stroke="currentColor" stroke-width="16">
+    <path d="M100 8H14Q8 8 8 14V20M8 30H84M100 52H14Q8 52 8 46V40"/>
+    <path d="M150 60V20Q150 8 162 8H246M204 16V60M258 20V60"/>
+    <path d="M408 8H322Q316 8 316 14V20M316 30H392M408 52H322Q316 52 316 46V40"/>
+    <path d="M458 60V28M450 8H530Q542 8 542 18V26Q542 36 530 36H476"/><path d="M500 44H524L552 60H524Z" fill="currentColor" stroke="none"/>
+    <path d="M600 60V26Q600 8 618 8H674Q692 8 692 26V60M624 40H668"/>
+    <path d="M744 0V40Q744 52 756 52H836"/>
+    <path d="M852 8H926Q944 8 944 26V34Q944 52 926 52H860V24"/>
+  </g></symbol>
+  <symbol id="gemme" viewBox="0 0 24 24"><path d="M8 2h8l6 6-3 3-4.500-4.500h-5L5 11 2 8zM22 11v5l-6 6H8l-6-6v-5l5 5 2.500 2.500h5L17 16z" fill="currentColor"/></symbol>
+</svg>
+<canvas id="fond" aria-hidden="true"></canvas>
+<div id="lumiere" aria-hidden="true"></div>
+<div id="grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<header>
+  <a href="#accueil" class="marque" aria-label="Emerald, accueil"><svg><use href="#mot"/></svg></a>
+  <nav aria-label="Sections"><a href="#accueil" class="ici">Accueil</a><a href="#formes">Formes</a><a href="#memoire">Mémoire</a><a href="#niveaux">Univers</a><a href="/installer">Installer</a></nav>
+  <a class="rond" href="/compte" aria-label="Mon compte" data-tip="Mon compte"><svg><use href="#gemme"/></svg></a>
+</header>
+
+<main>
+<section id="accueil">
+  <h1 aria-label="Emerald"><svg><use href="#mot"/></svg></h1>
+  <div class="bas">
+    <h2>Claude se souvient de tout</h2>
+    <p>Tes projets, tes préférences, tes trouvailles : Claude les note lui-même et les range en étoiles. Il les retrouve à la conversation suivante.</p>
+    <div class="boutons"><a class="blanc" href="/galaxie/">Ouvrir la galaxie</a><a class="lueur" href="/installer">Installer Emerald</a></div>
+    <small>Windows, Mac, Linux, Android et iPhone</small>
+  </div>
+</section>
+
+<section id="formes">
+  <div class="texte">
+    <h2>Un univers à ton image</h2>
+    <p>Choisis un animal. Des milliers d’étoiles se déplacent pour le former, et tes galaxies s’installent à l’intérieur.</p>
+    <div id="choix" role="group" aria-label="Choisir une forme"></div>
+    <small>Fais glisser l’animal pour en faire le tour.</small>
+  </div>
+  <div id="scene" role="img" aria-label="Animal en étoiles"></div>
+</section>
+
+<section id="memoire">
+  <div class="texte large">
+    <h2>Tu parles, il retient</h2>
+    <p>Exemple tiré d’un essai avec une vraie session de Claude. Personne ne lui a demandé de prendre des notes.</p>
+  </div>
+  <ol>
+    <li><h3>Tu dis</h3><blockquote>Pour Boréal, on part sur SvelteKit plutôt que React, parce que je veux un site très léger.</blockquote></li>
+    <li><h3>Claude note une étoile</h3><blockquote>SvelteKit et non React, pour rester très léger.</blockquote><p class="chemin"><span>Projets</span><span>Boréal</span><span>Technique</span></p></li>
+    <li><h3>Dans une autre session</h3><blockquote>SvelteKit plutôt que React, décision du 22 décembre. Tu voulais un site très léger.</blockquote></li>
+  </ol>
+</section>
+
+<section id="niveaux">
+  <div class="texte large"><h2>De l’univers à l’idée</h2><p>Claude descend niveau par niveau et n’ouvre que ce qui lui sert. Toi, tu fais le même voyage en 3D.</p></div>
+  <ul id="echelle"></ul>
+  <div class="deux">
+    <div><h3>Tes fichiers restent à toi</h3><p>Chaque étoile est un simple fichier Markdown dans un dossier de ton PC. Obsidian peut l’ouvrir aussi.</p></div>
+    <div><h3>Le privé reste privé</h3><p>Une galaxie marquée privée ne quittera jamais ton PC. Claude refuse de noter les mots de passe et les clés qu’il reconnaît.</p></div>
+    <div><h3>Partout avec toi</h3><p>Connecte-toi et ton univers est là. Quand Claude apprend quelque chose, l’étoile s’allume en direct.</p></div>
+  </div>
+</section>
+
+<section id="fin">
+  <h2>Entre dans ta galaxie</h2>
+  <div class="boutons"><a class="blanc" href="/galaxie/">Ouvrir la galaxie</a><a class="lueur" href="/compte">Créer mon compte</a></div>
+  <svg class="geant" aria-hidden="true"><use href="#mot"/></svg>
+</section>
+</main>
+<script src="/galaxie/shapes.js"></script>
+<script src="/effets.js"></script>
+<script src="/page.js"></script>
+</body>
+</html>

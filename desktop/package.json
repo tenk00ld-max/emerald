@@ -1,0 +1,75 @@
+{
+  "name": "emerald",
+  "productName": "Emerald",
+  "version": "0.2.0",
+  "description": "La mémoire de Claude, en univers d'étoiles",
+  "author": {
+    "name": "Emerald",
+    "email": "emerald@users.noreply.github.com"
+  },
+  "homepage": "https://github.com",
+  "private": true,
+  "main": "principal.js",
+  "desktopName": "emerald.desktop",
+  "scripts": {
+    "prepare-lib": "node copie.js",
+    "start": "node copie.js && electron .",
+    "build": "node copie.js && electron-builder --publish never"
+  },
+  "build": {
+    "appId": "app.emerald.bureau",
+    "artifactName": "Emerald-${version}-${os}.${ext}",
+    "directories": {
+      "buildResources": "construction",
+      "output": "sortie"
+    },
+    "files": [
+      "principal.js",
+      "attente.html",
+      "lib/**",
+      "site.json",
+      "bin/**"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "language": "1036",
+      "installerLanguages": [
+        "fr_FR"
+      ]
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office",
+      "maintainer": "Emerald"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

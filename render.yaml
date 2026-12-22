@@ -1,0 +1,26 @@
+# Mise en ligne sur Render (offre gratuite). Guide : docs/METTRE-EN-LIGNE.md
+services:
+  - type: web
+    name: emerald
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: node src/serveur.js
+    healthCheckPath: /api/etat
+    autoDeploy: true
+    # Le serveur a aussi besoin du site et des règles du coffre, hors du dossier server.
+    buildFilter:
+      paths: [server/**, web/**, lib/**, render.yaml]
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Base Postgres (Neon). Obligatoire : Render efface son disque à chaque redémarrage.
+      - key: DATABASE_URL
+        sync: false
+      # E-mails (Brevo) : clé API et adresse d'envoi validée.
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false

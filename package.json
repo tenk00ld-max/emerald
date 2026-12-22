@@ -1,0 +1,1 @@
+{ "name": "emerald", "version": "0.2.0", "private": true, "engines": { "node": ">=18" }, "scripts": { "test": "node --test tests/coffre.test.js tests/serveur.test.js" } }

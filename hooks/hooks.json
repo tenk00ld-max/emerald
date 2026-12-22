@@ -1,0 +1,7 @@
+{
+  "description": "Donne la carte à Claude au début, lui rappelle de noter à la fin",
+  "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/debut.js"], "timeout": 15 }] }],
+    "Stop": [{ "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/fin.js"], "timeout": 15 }] }]
+  }
+}
