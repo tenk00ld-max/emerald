@@ -7,6 +7,8 @@ Comme pour MySleep : Render (le site), Neon (les données), Brevo (les e-mails).
 1. Sur **neon.com**, crée un nouveau projet `emerald`, région **Frankfurt**. N'utilise pas la base de MySleep.
 2. Clique **Connect** et copie l'adresse qui commence par `postgresql://`. C'est ta valeur `DATABASE_URL`.
 
+Si le mot de passe est caché (`****`), clique **Show password** avant de copier.
+
 Elle contient un mot de passe : colle-la seulement dans Render, jamais dans GitHub ni dans une conversation.
 
 ## 2. Les e-mails : Brevo

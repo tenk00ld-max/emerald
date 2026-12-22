@@ -1,9 +1,9 @@
 'use strict';
 // Base Postgres (Neon, gratuit). Render efface son disque à chaque redémarrage : rien n'est gardé ailleurs.
 const { Pool } = require('pg');
-const adresse = process.env.DATABASE_URL;
-if (!adresse) { console.error('Il manque DATABASE_URL (l’adresse de la base Postgres). Voir docs/METTRE-EN-LIGNE.md'); process.exit(1); }
-const u = new URL(adresse), locale = ['localhost', '127.0.0.1'].includes(u.hostname);
+let u;
+try { u = require('./adresse').lisAdresse(process.env.DATABASE_URL); } catch (e) { console.error(e.message + ' Voir docs/METTRE-EN-LIGNE.md'); process.exit(1); }
+const locale = ['localhost', '127.0.0.1'].includes(u.hostname);
 const liaison = u.searchParams.get('channel_binding') === 'require';
 for (const k of ['sslmode', 'channel_binding', 'uselibpqcompat']) u.searchParams.delete(k);
 const pool = new Pool({ connectionString: u.toString(), enableChannelBinding: liaison, max: 5, ssl: locale ? false : { rejectUnauthorized: true }, idleTimeoutMillis: 10000, connectionTimeoutMillis: 20000 });
