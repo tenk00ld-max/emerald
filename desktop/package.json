@@ -28,7 +28,7 @@
       "attente.html",
       "lib/**",
       "site.json",
-      "bin/**"
+      "construction/icon.png"
     ],
     "asar": true,
     "win": {
