@@ -23,7 +23,7 @@ jobs:
     if: needs.adresse.outputs.prete == 'oui'
     strategy:
       fail-fast: false
-      matrix: { os: [windows-latest, macos-latest, ubuntu-latest] }
+      matrix: { os: [windows-latest, macos-15-intel, ubuntu-latest] }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -81,4 +81,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd applis && sha256sum * > ../empreintes.txt && mv ../empreintes.txt . && ls -la
+          # Relance d'un même passage : complète la version déjà publiée.
+          gh release upload "applis-${{ github.run_number }}" * --clobber --repo "${{ github.repository }}" 2>/dev/null ||
           gh release create "applis-${{ github.run_number }}" * --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "Emerald ${{ github.run_number }}" --notes "Applis Windows, Mac, Linux et Android. Installation : page Installer du site."
