@@ -1,10 +1,10 @@
 {
   "name": "emerald",
   "displayName": "Emerald",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "La mémoire de Claude, rangée en univers : groupes, galaxies, constellations, étoiles. De simples fichiers Markdown sur ton PC.",
   "author": { "name": "Emerald" },
   "mcpServers": {
-    "coffre": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/lib/serveur.js"] }
+    "coffre": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/lib/serveur.js"], "env": { "NODE_USE_ENV_PROXY": "1", "NODE_NO_WARNINGS": "1" } }
   }
 }

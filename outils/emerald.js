@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+if (require('../lib/reseau').relance()) return;
 const fs = require('fs'), os = require('os'), path = require('path'), { Coffre, Refus } = require('../lib/coffre'), S = require('../lib/synchro');
 const [cmd = 'carte', ...r] = process.argv.slice(2), a = r.join(' '), c = new Coffre();
 const F = {

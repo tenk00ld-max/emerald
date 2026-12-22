@@ -57,3 +57,10 @@ test('quatre sessions écrivent en même temps : rien n’est perdu', async () =
   fs.writeFileSync(f, `const{Coffre}=require(${JSON.stringify(path.resolve(__dirname, '../lib/coffre'))});const c=new Coffre(${JSON.stringify(c.racine)});for(let i=0;i<15;i++)c.retiens({titre:'Commun',texte:'ligne-'+process.argv[2]+'-'+i+'-fin'})`);
   await Promise.all([1, 2, 3, 4].map(k => new Promise((r, x) => fork(f, [String(k)]).on('exit', n => n ? x(Error('sortie ' + n)) : r())))); A.equal(brut(c, P + '/Commun.md').match(/ligne-/g).length, 60);
 });
+
+test('derrière un proxy, les commandes se relancent une seule fois avec le bon réglage', () => {
+  const assert = require('node:assert'), { spawnSync } = require('node:child_process'), code = "if(!require('./lib/reseau').relance())console.log('ici',process.env.NODE_USE_ENV_PROXY||'sans')", f = require('path').join(require('os').tmpdir(), `emerald-proxy-${process.pid}.js`);
+  require('fs').writeFileSync(f, code.replace('./lib', require('path').join(__dirname, '..', 'lib').replace(/\\/g, '/')));
+  const lance = env => { const e = { ...process.env, ...env }; for (const k in e) if (e[k] === '') delete e[k]; return spawnSync(process.execPath, [f], { env: e, encoding: 'utf8' }).stdout.trim(); };
+  try { assert.equal(lance({ HTTPS_PROXY: 'http://127.0.0.1:9', NODE_USE_ENV_PROXY: '' }), 'ici 1'); assert.equal(lance({ HTTPS_PROXY: '', https_proxy: '', NODE_USE_ENV_PROXY: '' }), 'ici sans'); } finally { require('fs').rmSync(f); }
+});
