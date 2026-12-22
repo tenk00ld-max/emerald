@@ -34,6 +34,18 @@ jobs:
       - run: npm run build
         working-directory: desktop
         env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
+      - name: Mac, vérifie la signature et lance l'appli
+        if: runner.os == 'macOS'
+        working-directory: desktop
+        run: |
+          hdiutil attach sortie/*.dmg -mountpoint /tmp/emerald -nobrowse -quiet
+          cp -R /tmp/emerald/Emerald.app /tmp/Emerald.app
+          codesign --verify --deep --strict --verbose=2 /tmp/Emerald.app
+          lipo -archs /tmp/Emerald.app/Contents/MacOS/Emerald
+          /tmp/Emerald.app/Contents/MacOS/Emerald & p=$!
+          sleep 20
+          kill -0 $p
+          kill $p
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.os }}
