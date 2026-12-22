@@ -12,7 +12,7 @@ const A={
 const Mo=n=>n<1e6?'moins de 1 Mo':Math.round(n/1e6)+' Mo';
 function dessine(applis){const ordre=[moi,...Object.keys(A).filter(k=>k!==moi)];
  document.getElementById('applis').replaceChildren(...ordre.map(k=>{const a=A[k],m=k===moi,dispo=a.b.filter(([q])=>applis?.[q]);
-  const bs=a.b.length?el('div',{className:'boutons'},...(dispo.length?dispo.map(([q,t],i)=>el('a',{className:i?'lueur':'blanc',href:'/telecharger/'+q},t+(m?'':'')+' · '+Mo(applis[q].taille))):[el('p',{},applis?'Bientôt disponible.':'Recherche de la dernière version…')])):null;
+  const bs=a.b.length?el('div',{className:'boutons'},...(dispo.length?dispo.map(([q,t],i)=>el('a',{className:i?'lueur':'blanc',href:'/telecharger/'+q},t+(applis[q].taille?' · '+Mo(applis[q].taille):''))):[el('p',{},applis?'Bientôt disponible.':'Recherche de la dernière version…')])):null;
   return el('article',{className:'appli'+(m?' mien':'')},ico(a.i),el('div',{},el('h2',{},a.n),el('p',{},(m?'C’est ton appareil. ':'')+a.d)),bs,el('div',{className:'suite'},el('ol',{},...a.e.map(x=>el('li',{},x)))))}));
 }
 function commande(t){const b=el('button',{type:'button'},'Copier');b.onclick=async()=>{try{await navigator.clipboard.writeText(t);b.textContent='Copié'}catch{b.textContent='Sélectionne le texte'}setTimeout(()=>b.textContent='Copier',2000)};return el('div',{className:'commande'},el('code',{},t),b)}
